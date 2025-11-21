@@ -1,46 +1,95 @@
-# Getting Started with Create React App
+# Web GTC Analyzer
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Web-based interface for TinyGTC GNSS counter/timer with built-in GPSDO. This application connects to your TinyGTC device via Web Serial API and provides a modern interface for:
 
-## Available Scripts
+- **Frequency Counter** - High-precision frequency measurements with statistics and charting
+- **Time Interval** - Time interval measurements with 40ps resolution
+- **Phase Counter** - Phase measurements in degrees
+- **GPS Status** - Monitor GPSDO lock status, UTC time, and timebase state
 
-In the project directory, you can run:
+## Features
 
-### `npm start`
+- Real-time measurements with live charts
+- Statistical analysis (average, min, max, standard deviation)
+- CSV data export for further analysis
+- Dark theme UI
+- No installation required - runs in browser
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+## Supported Browsers
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+- Chrome 89+
+- Edge 89+
+- Opera 76+
 
-### `npm test`
+(Web Serial API required - not supported in Firefox or Safari)
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Getting Started
 
-### `npm run build`
+### Online Version
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Visit the hosted version at: https://patrykorwat.github.io/web-gtc-analyzer/
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Local Development
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```bash
+# Install dependencies
+npm install
 
-### `npm run eject`
+# Start development server
+npm start
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+# Build for production
+npm run build
+```
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Hardware Requirements
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+- TinyGTC device (USB VID: 0x0483, PID: 0x5740)
+- USB connection to computer
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+## Usage
 
-## Learn More
+1. Connect your TinyGTC device via USB
+2. Open the application in a supported browser
+3. Click "Connect TinyGTC" in the sidebar
+4. Select your device from the browser's serial port picker
+5. Navigate to the desired measurement page
+6. Configure measurement parameters
+7. Click "Start" to begin measurements
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## SCPI Commands
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+The application communicates with TinyGTC using SCPI commands over serial. Key commands:
+
+- `*IDN?` - Device identification
+- `meas:freq?` - Frequency measurement
+- `meas:tint?` - Time interval measurement
+- `meas:phas?` - Phase measurement
+- `tbas:state?` - Timebase/GPS lock state
+- `sys:time?` - UTC time
+
+For full SCPI documentation, see: https://www.tinydevices.org/wiki/pmwiki.php?n=TinyGTC.SCPI
+
+## Video Ideas for TinyGTC Content
+
+### GPS Interference Detection
+1. **Detecting GPS Jamming in the Baltic Sea Region** - Monitor C/N0 degradation across GPS, GLONASS, Galileo, BeiDou
+2. **GPS Spoofing Detection** - Monitor 1PPS accuracy, detect position jumps and clock drift anomalies
+3. **Multi-Constellation GNSS Resilience** - Compare GPS-only vs multi-constellation performance
+
+### Technical Deep-Dives
+4. **Building a GNSS Monitoring Station** - Complete setup with long-term ADEV analysis
+5. **Understanding GPSDO Performance** - Document lock process, frequency error convergence
+6. **High-Precision Time Synchronization** - Sub-microsecond sync for distributed sensors
+
+### Practical Applications
+7. **Correlating GPS Interference with Marine Traffic** - Overlay signal quality with AIS data
+8. **GNSS Signal Quality Mapping** - Portable setup for drive-around data collection
+
+## License
+
+GNU Affero General Public License v3.0 - see LICENSE file
+
+## Related Projects
+
+- [web-spectrum](https://github.com/patrykorwat/web-spectrum) - Web-based spectrum analyzer for TinySA Ultra and RTL-SDR
